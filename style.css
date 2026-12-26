@@ -1,0 +1,118 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f1eb;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    text-align: center;
+    color: #24211f;
+}
+
+header {
+    background-color: #24211f;
+    color: white;
+    padding: 50px 20px;
+}
+
+header h1 {
+    color: #d4af6a;
+    font-size: 38px;
+    letter-spacing: 4px;
+}
+
+header p {
+    color: #eeeeee;
+}
+
+h2 {
+    margin-top: 40px;
+    font-size: 30px;
+}
+
+.productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 25px;
+}
+
+.perfume {
+    background-color: white;
+    padding: 20px;
+    border-radius: 18px;
+    width: 260px;
+    box-shadow: 0 4px 15px #00000015;
+    transition: 0.3s;
+}
+
+.perfume:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000025;
+}
+
+.perfume img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.perfume h3 {
+    font-size: 22px;
+}
+
+.perfume p:first-of-type {
+    color: #b38b45;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+button {
+    background-color: #24211f;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #b38b45;
+}
+
+@media (max-width: 600px) {
+    .perfume {
+        width: 90%;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+}
+#buscador {
+    width: 80%;
+    max-width: 400px;
+    padding: 15px;
+    border: 1px solid #d4af6a;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    margin: 10px;
+}
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px;
+}
+
+.filtros button {
+    width: auto;
+    padding: 10px 20px;
+}
