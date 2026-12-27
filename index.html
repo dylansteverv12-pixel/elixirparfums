@@ -8,25 +8,64 @@
     <style>
 .productos {
     display: grid;
-    grid-template-columns: repeat(3, 220px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     justify-content: center;
-    gap: 25px;
-    padding: 20px;
+    gap: 40px;
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px;
+}
+
+@media (max-width: 900px) {
+    .productos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 15px;
+    }
 }
 
 
 .perfume {
-    background: white;
+    background-color: #181818;
+    color: #F5F1E8;
     padding: 15px;
+    border: 1px solid #D4AF37;
     border-radius: 15px;
     text-align: center;
-    box-shadow: 0 2px 10px #0002;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.perfume:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
 }
 
 .perfume img {
     width: 100%;
-    height: 180px;
+    height: 190px;
     object-fit: contain;
+    .perfume img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    padding: 5px;
+    transition: transform 0.3s;
+}
+
+.perfume img:hover {
+    transform: scale(1.05);
+}
+    border-radius: 10px;
+    padding: 5px;
 }
 
 @media (max-width: 600px) {
@@ -34,6 +73,102 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
     }
+}
+.perfume button {
+    background-color: #D4AF37;
+    color: #0B0B0B;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.perfume button:hover {
+    background-color: #F3D98B;
+    transform: scale(1.05);
+}
+.perfume .precio {
+    color: #D4AF37;
+    font-size: 20px;
+    font-weight: bold;
+}
+header {
+    background-color: #0B0B0B;
+    text-align: center;
+    padding: 35px 20px;
+    border-bottom: 1px solid #D4AF37;
+}
+
+header h1 {
+    color: #D4AF37;
+    letter-spacing: 5px;
+    font-size: 38px;
+}
+
+header p {
+    color: #F5F1E8;
+}
+
+input {
+    background-color: #181818;
+    color: #F5F1E8;
+    border: 1px solid #D4AF37;
+    border-radius: 8px;
+    padding: 12px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #A5A5A5;
+}
+
+input:focus {
+    border-color: #F3D98B;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+button {
+    background-color: #181818;
+    color: #D4AF37;
+    border: 1px solid #D4AF37;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #D4AF37;
+    color: #0B0B0B;
+}
+
+.perfume button {
+    background-color: #D4AF37;
+    color: #0B0B0B;
+}
+
+.perfume button:hover {
+    background-color: #F3D98B;
+}
+a[href*="wa.me"] {
+    display: inline-block;
+    background-color: #D4AF37;
+    color: #0B0B0B;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    border: 1px solid #D4AF37;
+    transition: 0.3s;
+}
+
+a[href*="wa.me"]:hover {
+    background-color: #F3D98B;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    transform: scale(1.05);
 }
 </style>
 </head>
@@ -58,7 +193,7 @@
 
         <div class="perfume" data-tipo="caballero">
          <img src="Imagenes/odyssey.jpeg" alt="Odyssey Mega">
-            <h3>Odyssey Mega</h3>
+            <h3>Odyssey Mega – EDP</h3>
             <p>Precio: ₡18.000</p>
             <p>Tamaño: 100 ml</p>
             <p>Disponible</p>
@@ -67,7 +202,7 @@
 
         <div class="perfume" data-tipo="caballero">
          <img src="Imagenes/Nautica.jpeg" alt="Nautica Voyage">
-            <h3>Nautica Voyage</h3>
+            <h3>Nautica Voyage – EDT</h3>
             <p>Precio: ₡10.000</p>
             <p>Tamaño: 100 ml</p>
             <p>Disponible</p>
@@ -76,7 +211,7 @@
 
         <div class="perfume" data-tipo="dama">
          <img src="Imagenes/Quimmah.jpeg" alt="Qimmah">
-            <h3>Qimmah</h3>
+            <h3>Quimmah – EDP</h3>
             <p>Precio: ₡16.000</p>
             <p>Tamaño: 100 ml</p>
             <p>Disponible</p>
@@ -85,7 +220,7 @@
 
        <div class="perfume" data-tipo="dama">
          <img src="Imagenes/Yara.jpeg" alt="Yara Clasico">
-            <h3>Yara Clasico</h3>
+            <h3>Yara Classic – EDP</h3>
             <p>Precio: ₡18.000</p>
             <p>Tamaño: 100 ml</p>
             <p>Disponible</p>
@@ -94,7 +229,7 @@
 
 <div class="perfume" data-tipo="caballero">
          <img src="Imagenes/Hawas Verde.jpeg" alt="Hawas Verde">
-            <h3>Hawas Verde</h3>
+            <h3>Hawas for Men (verde) – EDP</h3>
             <p>Precio: ₡32.000</p>
             <p>Tamaño: 100 ml</p>
             <p>Disponible</p>
@@ -103,7 +238,7 @@
 
         <div class="perfume" data-tipo="caballero">
          <img src="Imagenes/BlueSeduction.jpeg" alt="Blue Seduction">
-            <h3>Blue Seduction</h3>
+            <h3>Blue Seduction – EDT 200 ml</h3>
             <p>Precio: ₡19.000</p>
             <p>Tamaño: 200 ml</p>
             <p>Disponible</p>
@@ -112,7 +247,7 @@
 
         <div class="perfume" data-tipo="dama">
          <img src="Imagenes/ClubDeNoit Women.jpeg" alt="Club de nuit women">
-            <h3>Club de nuit women</h3>
+            <h3>Club de Nuit Woman – EDP</h3>
             <p>Precio: ₡19.000</p>
             <p>Tamaño: 100 ml</p>
             <p>Disponible</p>
@@ -121,7 +256,7 @@
 
 <div class="perfume" data-tipo="caballero">
          <img src="Imagenes/Blueseduction1.jpeg" alt="Blue seduction">
-            <h3>Blue seduction</h3>
+            <h3>Blue Seduction – EDT 100 ml</h3>
             <p>Precio: ₡16.000</p>
             <p>Tamaño: 100 ml</p>
             <p>Disponible</p>
@@ -130,7 +265,7 @@
 
         <div class="perfume" data-tipo="caballero">
          <img src="Imagenes/Moschino toyboy.jpeg" alt="Moschino Toy Boy EDP">
-            <h3>Moschino Toy Boy EDP</h3>
+            <h3>Moschino Toy Boy – EDP</h3>
             <p>Precio: ₡30.000</p>
             <p>Tamaño: 100 ml</p>
             <p>Disponible</p>
